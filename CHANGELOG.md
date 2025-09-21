@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+## [2.1.0] - 2025-01-21
+
+### Changed
+
+- Updated Sidekiq dependency to support version 8.x (`>= 7.0.0, < 9.0`)
+- Updated sidekiq-scheduler dependency to support version 6.x (`>= 5.0, < 7.0`)
+- Updated Redis dependency to support version 7.x (`>= 4.0, < 8.0`)
+- Updated Web UI registration to be backwards compatible with both Sidekiq 7.x and 8.x APIs
+
 ## [2.0.0] - 2025-06-25
 
 ### Fixed 

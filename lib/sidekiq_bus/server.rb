@@ -134,6 +134,16 @@ module SidekiqBus
   end
 end
 
-Sidekiq::Web.register SidekiqBus::Server
+# Backwards compatible Web UI registration for Sidekiq 7.x and 8.x
+if Gem::Version.new(Sidekiq::VERSION) >= Gem::Version.new('8.0.0')
+  # Sidekiq 8.0+ requires the new configure API
+  Sidekiq::Web.configure do |config|
+    config.register(SidekiqBus::Server, name: 'sidekiq_bus', tab: 'Bus', index: 'bus')
+  end
+else
+  # Sidekiq 7.x uses the old API
+  Sidekiq::Web.register SidekiqBus::Server
+  Sidekiq::Web.tabs['Bus'] = 'bus'
+end
+
 Sidekiq::Web.locales << File.expand_path(File.dirname(__FILE__) + "/web/locales")
-Sidekiq::Web.tabs['Bus'] = 'bus'
